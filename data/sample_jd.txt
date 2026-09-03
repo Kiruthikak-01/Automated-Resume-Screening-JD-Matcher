@@ -1,0 +1,18 @@
+Job Title: Senior NLP / Machine Learning Engineer
+Company: AI Innovations Corp
+Location: Remote
+
+About the Role:
+We are looking for an experienced NLP / Machine Learning Engineer to build state-of-the-art information extraction and retrieval systems.
+
+Required Qualifications:
+- 4+ years of professional experience in Python and deep learning frameworks (PyTorch or TensorFlow).
+- Strong background in Natural Language Processing (NLP), transformer architectures (BERT, RoBERTa, GPT), and sentence embeddings.
+- Hands-on experience building and deploying RESTful ML APIs with FastAPI or Flask.
+- Experience with Docker, CI/CD pipelines, and cloud environments (AWS, GCP, or Azure).
+- Bachelor's or Master's degree in Computer Science, Data Science, Computational Linguistics, or a related technical discipline.
+
+Preferred Qualifications:
+- Experience with vector databases (Pinecone, Qdrant, Milvus, or FAISS).
+- Familiarity with cross-encoders and LLM fine-tuning techniques (LoRA, QLoRA).
+- Contributions to open-source ML libraries or publications in NLP conferences.

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume & JD Matcher | Explainable Semantic Screening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>MatchForge <span class="badge-ai">Explainable AI</span></h1>
+          <p class="subtitle">Transformer-based Candidate Screening & Semantic Requirement Alignment</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span id="systemStatusText">API Ready</span>
+        </span>
+        <button id="loadSampleBtn" class="btn btn-secondary">Load Sample JD</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Panel: Input & Controls -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2>1. Job Description & Criteria</h2>
+          <span class="step-tag">Source</span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="jdTextInput">Job Description Text</label>
+            <span class="char-count" id="jdCharCount">0 characters</span>
+          </div>
+          <textarea id="jdTextInput" placeholder="Paste full job description including Required & Preferred Qualifications..." rows="12"></textarea>
+        </div>
+
+        <div class="divider-text"><span>AND / OR</span></div>
+
+        <div class="form-group">
+          <label>Upload JD File (.txt, .pdf, .docx)</label>
+          <div class="file-dropzone" id="jdDropzone">
+            <input type="file" id="jdFileInput" accept=".txt,.pdf,.docx" class="file-input-hidden">
+            <div class="dropzone-content">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p><span class="highlight">Click to browse</span> or drag JD file here</p>
+              <span class="file-chosen-name" id="jdChosenFileName"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-header section-spacing">
+          <h2>2. Candidate Resumes</h2>
+          <span class="step-tag">Batch</span>
+        </div>
+
+        <div class="form-group">
+          <div class="file-dropzone batch-dropzone" id="resumesDropzone">
+            <input type="file" id="resumesFileInput" multiple accept=".pdf,.docx,.txt" class="file-input-hidden">
+            <div class="dropzone-content">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 16l-4-4-4 4M12 12v9"></path>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+              </svg>
+              <p><span class="highlight">Select multiple resumes</span> (.pdf, .docx, .txt)</p>
+              <span class="subtext">Upload 1 to 50 resumes for instant batch ranking</span>
+            </div>
+          </div>
+
+          <div class="selected-files-list" id="selectedFilesList"></div>
+        </div>
+
+        <!-- Action Button -->
+        <button id="runMatchBtn" class="btn btn-primary btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Run Explainable Screening
+        </button>
+      </section>
+
+      <!-- Right Panel: Results & Explainability View -->
+      <section class="panel results-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Screening & Ranking Results</h2>
+            <p class="panel-sub">Explainable scores with per-requirement alignment</p>
+          </div>
+          <div class="results-stats" id="resultsStats" style="display: none;">
+            <span class="stat-pill" id="statEvaluated">0 Evaluated</span>
+            <span class="stat-pill success" id="statPassed">0 Passed Cutoff</span>
+          </div>
+        </div>
+
+        <!-- Empty State Placeholder -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h3>No Match Results Yet</h3>
+          <p>Provide a Job Description and candidate resumes on the left to generate rank-ordered explainable match breakdowns.</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState" style="display: none;">
+          <div class="spinner"></div>
+          <p class="loading-title">Analyzing Resumes...</p>
+          <p class="loading-desc">Parsing documents &bull; Vectorizing text chunks &bull; Evaluating hard constraints &bull; Pooling similarity scores</p>
+        </div>
+
+        <!-- Ranked Results Accordion Container -->
+        <div class="results-container" id="resultsContainer" style="display: none;"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Automated Resume Screening &bull; Configurable Transformer Embeddings &bull; Built with FastAPI & Sentence-Transformers</p>
+      <div class="footer-links">
+        <a href="/docs" target="_blank">FastAPI Swagger Docs</a>
+        <a href="/api/config" target="_blank">Active Config</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+resume_id,jd_id,human_label,notes
+res_001,jd_001,2,Senior NLP engineer with 5 yrs exp and PyTorch
+res_002,jd_001,1,Data scientist with general ML but lacking specific NLP transformer depth
+res_003,jd_001,0,Frontend developer with no Python/NLP background
+res_004,jd_001,1,Recent MS CS grad with strong NLP projects but 1 yr industry exp
+res_005,jd_001,2,Lead ML engineer with 6 yrs exp in FastAPI and LLM systems
+res_006,jd_002,2,Backend Python engineer with AWS and Docker
+res_007,jd_002,0,Graphic designer with no backend experience
+res_008,jd_002,1,Junior Python developer with 1 yr experience

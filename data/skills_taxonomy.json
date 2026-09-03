@@ -1,0 +1,21 @@
+{
+  "programming_languages": [
+    "Python", "Java", "C++", "C#", "JavaScript", "TypeScript", "Go", "Rust", "Ruby", "PHP", "Swift", "Kotlin", "Scala", "R", "SQL"
+  ],
+  "machine_learning_ai": [
+    "PyTorch", "TensorFlow", "Scikit-Learn", "Hugging Face", "Transformers", "BERT", "LLMs", "LangChain", "LlamaIndex",
+    "OpenCV", "NLP", "Computer Vision", "Deep Learning", "Reinforcement Learning", "XGBoost", "LightGBM", "Keras", "FastAI"
+  ],
+  "data_engineering": [
+    "Pandas", "NumPy", "Apache Spark", "Hadoop", "Kafka", "Airflow", "dbt", "Snowflake", "Databricks", "BigQuery", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch"
+  ],
+  "cloud_devops": [
+    "AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions", "Linux", "Git", "Prometheus", "Grafana"
+  ],
+  "web_frameworks": [
+    "FastAPI", "Flask", "Django", "React", "Next.js", "Vue.js", "Node.js", "Express.js", "GraphQL", "REST APIs"
+  ],
+  "soft_skills_and_management": [
+    "Agile", "Scrum", "Mentoring", "System Design", "Technical Writing", "Problem Solving", "Cross-functional Leadership"
+  ]
+}
